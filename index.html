@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Especialidades de Sonnybell - Calculadora de Costos</title>
+    <style>
+        /* ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        :root {
+            --amarillo: #FFD700;
+            --azul: #0038A8;
+            --rojo: #CF142B;
+            --blanco: #FFFFFF;
+            --gris-claro: #F5F5F5;
+            --gris-oscuro: #333333;
+            --verde: #2E8B57;
+            --dorado: #D4AF37;
+            --sombra: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --borde-redondeado: 10px;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--azul) 0%, var(--blanco) 50%, var(--amarillo) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--gris-oscuro);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, var(--amarillo) 33%, var(--azul) 33%, var(--azul) 66%, var(--rojo) 66%);
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .logo h1 {
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+        }
+
+        /* BANDERA DE VENEZUELA CON 7 ESTRELLAS - TAMAÑO AUMENTADO */
+        .bandera-venezuela {
+            width: 120px; /* Aumentado de 80px */
+            height: 90px; /* Aumentado de 60px */
+            position: relative;
+            border: 2px solid white;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .franja-amarilla {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 33.33%;
+            background-color: #FFCC00;
+        }
+
+        .franja-azul {
+            position: absolute;
+            top: 33.33%;
+            left: 0;
+            width: 100%;
+            height: 33.33%;
+            background-color: #0038A8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .franja-roja {
+            position: absolute;
+            top: 66.66%;
+            left: 0;
+            width: 100%;
+            height: 33.34%;
+            background-color: #CF142B;
+        }
+
+        .estrellas {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%; /* Aumentado para mejor distribución */
+            height: 60%; /* Aumentado para mejor visibilidad */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .estrella {
+            color: white;
+            font-size: 1.2rem; /* Aumentado de 0.8rem */
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.7); /* Mejorada sombra */
+            position: relative;
+            z-index: 2;
+        }
+
+        .estrella:before {
+            content: "★";
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-top: 10px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1100px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* PANEL DE ESPECIALIDADES */
+        .especialidades-panel {
+            background: var(--blanco);
+            border-radius: var(--borde-redondeado);
+            padding: 25px;
+            box-shadow: var(--sombra);
+            border: 3px solid var(--amarillo);
+            height: fit-content;
+        }
+
+        .especialidades-panel h2 {
+            color: var(--azul);
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--amarillo);
+        }
+
+        .lista-especialidades {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .especialidad-item {
+            background: var(--gris-claro);
+            padding: 20px;
+            border-radius: var(--borde-redondeado);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .especialidad-item:hover {
+            transform: translateX(5px);
+            border-color: var(--rojo);
+            background: var(--blanco);
+        }
+
+        .especialidad-item.activa {
+            background: linear-gradient(135deg, var(--blanco) 0%, var(--amarillo) 100%);
+            border-color: var(--azul);
+            box-shadow: 0 4px 8px rgba(0, 56, 168, 0.2);
+        }
+
+        .especialidad-icono {
+            width: 60px;
+            height: 60px;
+            background: var(--azul);
+            color: var(--blanco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .especialidad-info h3 {
+            color: var(--azul);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .especialidad-info .tipo {
+            color: var(--rojo);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* PANEL DE DETALLES */
+        .detalles-panel {
+            background: var(--blanco);
+            border-radius: var(--borde-redondeado);
+            padding: 30px;
+            box-shadow: var(--sombra);
+            border: 3px solid var(--azul);
+        }
+
+        .encabezado-especialidad {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--gris-claro);
+        }
+
+        .titulo-especialidad h2 {
+            color: var(--azul);
+            font-size: 2.2rem;
+        }
+
+        .titulo-especialidad .categoria {
+            color: var(--rojo);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .imagen-especialidad {
+            width: 200px;
+            height: 150px;
+            border-radius: var(--borde-redondeado);
+            overflow: hidden;
+            border: 3px solid var(--amarillo);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .imagen-especialidad img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* PESTAÑAS */
+        .pestanas {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--gris-claro);
+            padding: 10px;
+            border-radius: var(--borde-redondeado);
+        }
+
+        .pestana {
+            flex: 1;
+            padding: 15px;
+            background: var(--blanco);
+            border: 2px solid var(--gris-claro);
+            border-radius: var(--borde-redondeado);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pestana:hover {
+            border-color: var(--azul);
+        }
+
+        .pestana.activa {
+            background: var(--azul);
+            color: var(--blanco);
+            border-color: var(--azul);
+        }
+
+        .contenido-pestana {
+            display: none;
+        }
+
+        .contenido-pestana.activa {
+            display: block;
+            animation: aparecer 0.5s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECCIÓN DE RECETA */
+        .info-receta {
+            background: var(--gris-claro);
+            padding: 25px;
+            border-radius: var(--borde-redondeado);
+            margin-bottom: 25px;
+        }
+
+        .descripcion-receta {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--gris-oscuro);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .detalles-receta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .item-detalle {
+            text-align: center;
+            padding: 15px;
+            background: var(--blanco);
+            border-radius: var(--borde-redondeado);
+            border: 2px solid var(--amarillo);
+        }
+
+        .item-detalle .etiqueta {
+            color: var(--azul);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .item-detalle .valor {
+            color: var(--rojo);
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        /* SECCIÓN INGREDIENTES */
+        .seccion-ingredientes {
+            background: var(--blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado);
+            margin-bottom: 25px;
+            border: 2px solid var(--amarillo);
+        }
+
+        .titulo-seccion {
+            color: var(--azul);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gris-claro);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .grid-ingredientes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .item-ingrediente {
+            background: var(--gris-claro);
+            padding: 15px;
+            border-radius: var(--borde-redondeado);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid var(--verde);
+        }
+
+        .item-ingrediente.caro {
+            border-left-color: var(--rojo);
+            background: #FFE4E1;
+        }
+
+        .nombre-ingrediente {
+            font-weight: 600;
+            color: var(--gris-oscuro);
+        }
+
+        .cantidad-ingrediente {
+            color: var(--azul);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* INSTRUCCIONES */
+        .lista-instrucciones {
+            counter-reset: contador-pasos;
+            list-style: none;
+        }
+
+        .paso-instruccion {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .paso-instruccion:before {
+            counter-increment: contador-pasos;
+            content: counter(contador-pasos);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--azul);
+            color: var(--blanco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* CALCULADORA */
+        .calculadora-costos {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: var(--borde-redondeado);
+            border: 3px solid var(--verde);
+        }
+
+        .titulo-calculadora {
+            color: var(--azul);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .explicacion-calculadora {
+            background: #f0f8ff;
+            border-left: 4px solid #4a90e2;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .explicacion-calculadora h5 {
+            color: #2c5282;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+
+        .formula-item {
+            margin: 12px 0;
+            padding-left: 10px;
+            border-left: 3px solid #2E8B57;
+        }
+
+        .formula-item h6 {
+            color: #2E8B57;
+            margin: 8px 0 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .formula-matematica {
+            background: #f8f9ff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 8px 0;
+            border: 1px solid #e0e0e0;
+        }
+
+        .ejemplo {
+            background: #fffaf0;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 8px 0;
+            font-size: 0.9rem;
+            border-left: 3px solid #FFD700;
+        }
+
+        .resaltado {
+            background: #fffacd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #d35400;
+        }
+
+        /* ENTRADAS DE COSTOS */
+        .entradas-costos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .grupo-costo {
+            background: var(--gris-claro);
+            padding: 20px;
+            border-radius: var(--borde-redondeado);
+        }
+
+        .grupo-costo h4 {
+            color: var(--azul);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fila-entrada {
+            margin-bottom: 15px;
+        }
+
+        .fila-entrada label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gris-oscuro);
+            font-weight: 500;
+        }
+
+        .fila-entrada small {
+            display: block;
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 3px;
+        }
+
+        .con-entrada-unidad {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .con-entrada-unidad input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: var(--borde-redondeado);
+            font-size: 16px;
+        }
+
+        .con-entrada-unidad .unidad {
+            color: var(--rojo);
+            font-weight: 600;
+            min-width: 50px;
+        }
+
+        .campo-requerido {
+            border-color: #e53e3e !important;
+            background-color: #fff5f5;
+        }
+
+        .boton-calcular {
+            background: var(--verde);
+            color: var(--blanco);
+            border: none;
+            padding: 15px 30px;
+            border-radius: var(--borde-redondeado);
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .boton-calcular:hover {
+            background: var(--azul);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(46, 139, 87, 0.3);
+        }
+
+        /* DESGLOSE DETALLADO DE CÁLCULOS */
+        .desglose-detallado {
+            background: #f9f9f9;
+            border: 2px solid var(--azul);
+            border-radius: var(--borde-redondeado);
+            padding: 25px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .desglose-detallado.mostrar {
+            display: block;
+            animation: aparecer 0.5s ease;
+        }
+
+        .titulo-desglose-detallado {
+            color: var(--azul);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .item-desglose-detallado {
+            background: white;
+            padding: 15px;
+            border-radius: var(--borde-redondeado);
+            margin-bottom: 15px;
+            border-left: 4px solid var(--verde);
+        }
+
+        .nombre-ingrediente-desglose {
+            font-weight: bold;
+            color: var(--gris-oscuro);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .calculo-detallado {
+            background: #f8f9ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #e0e0e0;
+        }
+
+        .resultado-calculo {
+            font-weight: bold;
+            color: var(--verde);
+            margin-top: 5px;
+            font-size: 1.1rem;
+        }
+
+        .total-parcial {
+            background: var(--gris-claro);
+            padding: 15px;
+            border-radius: var(--borde-redondeado);
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid var(--azul);
+        }
+
+        /* RESULTADOS */
+        .contenedor-resultados {
+            background: linear-gradient(135deg, var(--gris-claro) 0%, var(--blanco) 100%);
+            padding: 30px;
+            border-radius: var(--borde-redondeado);
+            border: 3px solid var(--dorado);
+            margin-top: 30px;
+            display: none;
+        }
+
+        .contenedor-resultados.mostrar {
+            display: block;
+            animation: aparecer 0.5s ease;
+        }
+
+        .encabezado-resultados {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .encabezado-resultados h3 {
+            color: var(--azul);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .encabezado-resultados p {
+            color: var(--rojo);
+            font-style: italic;
+        }
+
+        .grid-resultados {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .grid-resultados {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .grid-resultados {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tarjeta-resultado {
+            background: var(--blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado);
+            text-align: center;
+            box-shadow: var(--sombra);
+            border: 2px solid transparent;
+        }
+
+        .tarjeta-resultado.costo-total {
+            border-color: var(--azul);
+        }
+
+        .tarjeta-resultado.precio-venta {
+            border-color: var(--verde);
+        }
+
+        .tarjeta-resultado.ganancia {
+            border-color: var(--dorado);
+        }
+
+        .tarjeta-resultado.margen {
+            border-color: var(--rojo);
+        }
+
+        .tarjeta-resultado h4 {
+            color: var(--gris-oscuro);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .valor-resultado {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .tarjeta-resultado.costo-total .valor-resultado {
+            color: var(--azul);
+        }
+
+        .tarjeta-resultado.precio-venta .valor-resultado {
+            color: var(--verde);
+        }
+
+        .tarjeta-resultado.ganancia .valor-resultado {
+            color: var(--dorado);
+        }
+
+        .tarjeta-resultado.margen .valor-resultado {
+            color: var(--rojo);
+        }
+
+        .desglose-costos {
+            background: var(--blanco);
+            padding: 25px;
+            border-radius: var(--borde-redondeado);
+            margin-top: 30px;
+            border: 2px solid var(--azul);
+        }
+
+        .titulo-desglose {
+            color: var(--azul);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .item-desglose {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-desglose:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            color: var(--azul);
+            font-size: 1.2rem;
+        }
+
+        .etiqueta-desglose {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .valor-desglose {
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            text-align: right;
+        }
+
+        /* ALERTAS */
+        .alerta {
+            padding: 20px;
+            border-radius: var(--borde-redondeado);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            display: none;
+        }
+
+        .alerta.mostrar {
+            display: flex;
+            animation: deslizar 0.5s ease;
+        }
+
+        @keyframes deslizar {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alerta-exito {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alerta-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* BOTONES */
+        .boton-imprimir, .boton-guardar {
+            background: var(--azul);
+            color: var(--blanco);
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--borde-redondeado);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 10px;
+        }
+
+        .boton-imprimir:hover, .boton-guardar:hover {
+            background: var(--rojo);
+            transform: translateY(-2px);
+        }
+
+        .barra-acciones {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* FOOTER */
+        .pie-pagina {
+            text-align: center;
+            padding: 30px;
+            color: var(--azul);
+            margin-top: 50px;
+            border-top: 3px solid var(--amarillo);
+            font-style: italic;
+            background: var(--blanco);
+            border-radius: var(--borde-redondeado);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- ENCABEZADO -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-arepa logo-icon"></i>
+                <h1>Las Especialidades de Sonnybell</h1>
+                <!-- BANDERA DE VENEZUELA CON 7 ESTRELLAS - TAMAÑO AUMENTADO -->
+                <div class="bandera-venezuela">
+                    <div class="franja-amarilla"></div>
+                    <div class="franja-azul">
+                        <div class="estrellas">
+                            <div class="estrella"></div>
+                            <div class="estrella"></div>
+                            <div class="estrella"></div>
+                            <div class="estrella"></div>
+                            <div class="estrella"></div>
+                            <div class="estrella"></div>
+                            <div class="estrella"></div>
+                        </div>
+                    </div>
+                    <div class="franja-roja"></div>
+                </div>
+            </div>
+            <p class="tagline">Sabor venezolano auténtico - Calculadora de costos profesional</p>
+        </header>
+
+        <div class="main-container">
+            <!-- PANEL IZQUIERDO: LISTA DE ESPECIALIDADES -->
+            <div class="especialidades-panel">
+                <h2><i class="fas fa-utensils"></i> Nuestras Especialidades</h2>
+                <div class="lista-especialidades" id="listaEspecialidades">
+                    <!-- Se llenará con JavaScript -->
+                </div>
+            </div>
+
+            <!-- PANEL DERECHO: DETALLES Y CALCULADORA -->
+            <div class="detalles-panel">
+                <div class="encabezado-especialidad">
+                    <div class="titulo-especialidad">
+                        <h2 id="nombreEspecialidad">Selecciona una Especialidad</h2>
+                        <div class="categoria" id="categoriaEspecialidad"></div>
+                    </div>
+                    <div class="imagen-especialidad">
+                        <img id="imagenEspecialidad" src="" alt="">
+                    </div>
+                </div>
+
+                <!-- PESTAÑAS -->
+                <div class="pestanas">
+                    <button class="pestana activa" onclick="cambiarPestana('receta')">
+                        <i class="fas fa-book-open"></i> Receta
+                    </button>
+                    <button class="pestana" onclick="cambiarPestana('ingredientes')">
+                        <i class="fas fa-carrot"></i> Ingredientes
+                    </button>
+                    <button class="pestana" onclick="cambiarPestana('calculadora')">
+                        <i class="fas fa-calculator"></i> Calculadora
+                    </button>
+                </div>
+
+                <!-- CONTENIDO: RECETA -->
+                <div id="receta" class="contenido-pestana activa">
+                    <div class="info-receta">
+                        <div class="descripcion-receta" id="descripcionReceta">
+                            Selecciona una especialidad para ver su receta completa.
+                        </div>
+                        <div class="detalles-receta">
+                            <div class="item-detalle">
+                                <div class="etiqueta">Tiempo Preparación</div>
+                                <div class="valor" id="tiempoPreparacion">-- min</div>
+                            </div>
+                            <div class="item-detalle">
+                                <div class="etiqueta">Tiempo Cocción</div>
+                                <div class="valor" id="tiempoCoccion">-- min</div>
+                            </div>
+                            <div class="item-detalle">
+                                <div class="etiqueta">Dificultad</div>
+                                <div class="valor" id="dificultad">--</div>
+                            </div>
+                            <div class="item-detalle">
+                                <div class="etiqueta">Rendimiento</div>
+                                <div class="valor" id="rendimiento">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="seccion-ingredientes">
+                        <h3 class="titulo-seccion"><i class="fas fa-list-ol"></i> Instrucciones</h3>
+                        <ol class="lista-instrucciones" id="listaInstrucciones">
+                            <!-- Instrucciones se cargarán aquí -->
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- CONTENIDO: INGREDIENTES -->
+                <div id="ingredientes" class="contenido-pestana">
+                    <div class="seccion-ingredientes">
+                        <h3 class="titulo-seccion"><i class="fas fa-shopping-basket"></i> Ingredientes</h3>
+                        <div class="grid-ingredientes" id="listaGridIngredientes">
+                            <!-- Ingredientes se cargarán aquí -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENIDO: CALCULADORA -->
+                <div id="calculadora" class="contenido-pestana">
+                    <div class="calculadora-costos">
+                        <h3 class="titulo-calculadora">
+                            <i class="fas fa-calculator"></i> Calculadora de Costos
+                        </h3>
+
+                        <!-- EXPLICACIÓN DE FÓRMULAS -->
+                        <div class="explicacion-calculadora">
+                            <h5><i class="fas fa-calculator"></i> FÓRMULAS DE CÁLCULO</h5>
+                            
+                            <div class="formula-item">
+                                <h6>1. Costo de Ingredientes por Lote:</h6>
+                                <div class="formula-matematica">
+                                    Costo = (Cantidad en receta ÷ Cantidad comprada) × Precio compra
+                                </div>
+                                <div class="ejemplo">
+                                    <strong>Ejemplo:</strong> Receta usa 500g, compraste 1kg (1000g) por 0.80€<br>
+                                    (500g ÷ 1000g) × 0.80€ = <span class="resaltado">0.40€</span>
+                                </div>
+                            </div>
+                            
+                            <div class="formula-item">
+                                <h6>2. Costo de Energía por Lote:</h6>
+                                <div class="formula-matematica">
+                                    Costo = Potencia (kW) × Tiempo (h) × Precio kWh (€)
+                                </div>
+                                <div class="ejemplo">
+                                    <strong>Ejemplo:</strong> Horno 2kW × 0.5h × 0.15€/kWh = <span class="resaltado">0.15€</span>
+                                </div>
+                            </div>
+                            
+                            <div class="formula-item">
+                                <h6>3. Precio de Venta con 30% Margen:</h6>
+                                <div class="formula-matematica">
+                                    Precio Venta = Costo por Unidad ÷ (1 - 0.30)
+                                </div>
+                                <div class="ejemplo">
+                                    <strong>Ejemplo:</strong> Costo 1.40€ → 1.40€ ÷ 0.70 = <span class="resaltado">2.00€</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="entradas-costos">
+                            <!-- INGREDIENTES -->
+                            <div class="grupo-costo">
+                                <h4><i class="fas fa-carrot"></i> Ingredientes</h4>
+                                <div id="inputsIngredientes">
+                                    <!-- Se llenará dinámicamente -->
+                                </div>
+                            </div>
+
+                            <!-- ENERGÍA -->
+                            <div class="grupo-costo">
+                                <h4><i class="fas fa-bolt"></i> Energía</h4>
+                                
+                                <div class="fila-entrada">
+                                    <label>Potencia del equipo (kW)</label>
+                                    <small>Horno: 1.5-2.5kW | Freidora: 2-4kW</small>
+                                    <div class="con-entrada-unidad">
+                                        <input type="number" id="potenciaEquipo" value="2.0" step="0.1" min="0" class="campo-requerido">
+                                        <span class="unidad">kW</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fila-entrada">
+                                    <label>Tiempo de uso (minutos)</label>
+                                    <small>Según tiempo de cocción de la receta</small>
+                                    <div class="con-entrada-unidad">
+                                        <input type="number" id="tiempoUso" value="20" step="1" min="0" class="campo-requerido">
+                                        <span class="unidad">min</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fila-entrada">
+                                    <label>Precio electricidad (€/kWh)</label>
+                                    <small>Consultar factura de luz</small>
+                                    <div class="con-entrada-unidad">
+                                        <input type="number" id="precioElectricidad" value="0.15" step="0.01" min="0" class="campo-requerido">
+                                        <span class="unidad">€/kWh</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- MANO DE OBRA -->
+                            <div class="grupo-costo">
+                                <h4><i class="fas fa-user-tie"></i> Mano de Obra</h4>
+                                
+                                <div class="fila-entrada">
+                                    <label>Salario por hora (€)</label>
+                                    <small>Salario neto del trabajador</small>
+                                    <div class="con-entrada-unidad">
+                                        <input type="number" id="salarioHora" value="12.00" step="0.01" min="0" class="campo-requerido">
+                                        <span class="unidad">€/h</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fila-entrada">
+                                    <label>Tiempo total elaboración (min)</label>
+                                    <small>Incluye preparación + cocción</small>
+                                    <div class="con-entrada-unidad">
+                                        <input type="number" id="tiempoElaboracion" value="120" step="1" min="0" class="campo-requerido">
+                                        <span class="unidad">min</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- COSTOS INDIRECTOS -->
+                            <div class="grupo-costo">
+                                <h4><i class="fas fa-building"></i> Costos Indirectos</h4>
+                                
+                                <div class="fila-entrada">
+                                    <label>Costo empaque por unidad (€)</label>
+                                    <small>Bolsas, cajas, etiquetas</small>
+                                    <div class="con-entrada-unidad">
+                                        <input type="number" id="costoEmpaque" value="0.10" step="0.01" min="0">
+                                        <span class="unidad">€</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fila-entrada">
+                                    <label>Otros costos por unidad (€)</label>
+                                    <small>Servicios, alquiler, administración</small>
+                                    <div class="con-entrada-unidad">
+                                        <input type="number" id="otrosCostos" value="0.20" step="0.01" min="0">
+                                        <span class="unidad">€</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="fila-entrada">
+                                    <label>Número de unidades por lote</label>
+                                    <small>Según rendimiento de la receta</small>
+                                    <div class="con-entrada-unidad">
+                                        <input type="number" id="unidadesLote" value="24" step="1" min="1" class="campo-requerido">
+                                        <span class="unidad">unid.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="boton-calcular" onclick="calcularCostos()">
+                            <i class="fas fa-calculator"></i> CALCULAR COSTOS Y PRECIO
+                        </button>
+
+                        <!-- ALERTA -->
+                        <div class="alerta" id="alertaCalculo"></div>
+
+                        <!-- DESGLOSE DETALLADO DE CÁLCULOS -->
+                        <div class="desglose-detallado" id="desgloseDetallado">
+                            <h4 class="titulo-desglose-detallado">
+                                <i class="fas fa-calculator"></i> Desglose Detallado de Cálculos
+                            </h4>
+                            <div id="detalleCalculosIngredientes">
+                                <!-- Se llenará dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- RESULTADOS -->
+                        <div class="contenedor-resultados" id="contenedorResultados">
+                            <div class="encabezado-resultados">
+                                <h3>Resultados del Cálculo</h3>
+                                <p id="subtituloResultados"></p>
+                            </div>
+
+                            <div class="grid-resultados">
+                                <div class="tarjeta-resultado costo-total">
+                                    <h4>Costo por Unidad</h4>
+                                    <div class="valor-resultado" id="valorCostoTotal">0.00€</div>
+                                    <p>Incluye todos los costos</p>
+                                </div>
+                                
+                                <div class="tarjeta-resultado precio-venta">
+                                    <h4>Precio de Venta</h4>
+                                    <div class="valor-resultado" id="valorPrecioVenta">0.00€</div>
+                                    <p>Con 30% de margen</p>
+                                </div>
+                                
+                                <div class="tarjeta-resultado ganancia">
+                                    <h4>Ganancia por Unidad</h4>
+                                    <div class="valor-resultado" id="valorGanancia">0.00€</div>
+                                    <p>Beneficio neto</p>
+                                </div>
+                                
+                                <div class="tarjeta-resultado margen">
+                                    <h4>Margen Real</h4>
+                                    <div class="valor-resultado" id="valorMargen">0%</div>
+                                    <p>Porcentaje sobre venta</p>
+                                </div>
+                            </div>
+
+                            <div class="desglose-costos">
+                                <h4 class="titulo-desglose">Desglose de Costos por Lote</h4>
+                                <div class="item-desglose">
+                                    <div class="etiqueta-desglose">
+                                        <i class="fas fa-carrot"></i>
+                                        <span>Ingredientes</span>
+                                    </div>
+                                    <div class="valor-desglose" id="desgloseIngredientes">0.00€</div>
+                                </div>
+                                <div class="item-desglose">
+                                    <div class="etiqueta-desglose">
+                                        <i class="fas fa-bolt"></i>
+                                        <span>Energía</span>
+                                    </div>
+                                    <div class="valor-desglose" id="desgloseEnergia">0.00€</div>
+                                </div>
+                                <div class="item-desglose">
+                                    <div class="etiqueta-desglose">
+                                        <i class="fas fa-user-tie"></i>
+                                        <span>Mano de obra</span>
+                                    </div>
+                                    <div class="valor-desglose" id="desgloseManoObra">0.00€</div>
+                                </div>
+                                <div class="item-desglose">
+                                    <div class="etiqueta-desglose">
+                                        <i class="fas fa-building"></i>
+                                        <span>Costos indirectos</span>
+                                    </div>
+                                    <div class="valor-desglose" id="desgloseIndirectos">0.00€</div>
+                                </div>
+                                <div class="item-desglose">
+                                    <div class="etiqueta-desglose">
+                                        <i class="fas fa-euro-sign"></i>
+                                        <span>COSTO TOTAL DEL LOTE</span>
+                                    </div>
+                                    <div class="valor-desglose" id="desgloseTotalLote">0.00€</div>
+                                </div>
+                            </div>
+
+                            <div class="barra-acciones">
+                                <button class="boton-imprimir" onclick="imprimirResultados()">
+                                    <i class="fas fa-print"></i> Imprimir
+                                </button>
+                                <button class="boton-guardar" onclick="guardarCalculo()">
+                                    <i class="fas fa-save"></i> Guardar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="pie-pagina">
+            <p>© Las Especialidades de Sonnybell - Calculadora de Costos Profesional v2.0</p>
+            <p style="margin-top: 10px;">Garantiza un margen de ganancia del 30% en cada producto</p>
+        </footer>
+    </div>
+
+    <script>
+        // =============================================
+        // BASE DE DATOS DE ESPECIALIDADES VENEZOLANAS
+        // =============================================
+        const especialidades = [
+            {
+                id: 1,
+                nombre: "Cachitos Venezolanos",
+                categoria: "Desayuno / Merienda",
+                imagen: "https://i.ibb.co/mrNYZvCX/Cachitos-de-Jamon.jpg", // URL ACTUALIZADA
+                descripcion: "Deliciosos cachitos de jamón y queso, típicos del desayuno venezolano. Masa suave y esponjosa rellena de jamón y queso derretido.",
+                tiempoPreparacion: 120,
+                tiempoCoccion: 20,
+                dificultad: "Media",
+                rendimiento: "24 unidades",
+                icono: "fa-bread-slice",
+                ingredientes: [
+                    { nombre: "Harina de trigo", cantidad: 500, unidad: "g", precioPorUnidad: 0.80, unidadCompra: "kg", notas: "Todo uso" },
+                    { nombre: "Leche", cantidad: 250, unidad: "ml", precioPorUnidad: 1.00, unidadCompra: "L", notas: "Entera" },
+                    { nombre: "Mantequilla", cantidad: 100, unidad: "g", precioPorUnidad: 8.00, unidadCompra: "kg", notas: "Sin sal" },
+                    { nombre: "Azúcar", cantidad: 50, unidad: "g", precioPorUnidad: 0.90, unidadCompra: "kg", notas: "Blanca" },
+                    { nombre: "Sal", cantidad: 10, unidad: "g", precioPorUnidad: 0.50, unidadCompra: "kg", notas: "Fina" },
+                    { nombre: "Levadura seca", cantidad: 10, unidad: "g", precioPorUnidad: 12.00, unidadCompra: "kg", notas: "Instantánea" },
+                    { nombre: "Huevos", cantidad: 2, unidad: "unidades", precioPorUnidad: 0.25, unidadCompra: "unidad", notas: "Grandes" },
+                    { nombre: "Jamón de pierna", cantidad: 300, unidad: "g", precioPorUnidad: 15.00, unidadCompra: "kg", notas: "Premium" },
+                    { nombre: "Queso amarillo", cantidad: 300, unidad: "g", precioPorUnidad: 12.00, unidadCompra: "kg", notas: "Para derretir" }
+                ],
+                instrucciones: [
+                    "En un bol, mezclar la leche tibia con el azúcar y la levadura. Dejar reposar 10 minutos hasta que espume.",
+                    "Agregar la harina, sal, huevos y mantequilla derretida. Amasar por 15 minutos hasta obtener una masa suave y elástica.",
+                    "Cubrir la masa y dejar levar por 1 hora en un lugar tibio hasta que duplique su tamaño.",
+                    "Dividir la masa en 24 porciones iguales. Estirar cada porción en forma ovalada.",
+                    "Colocar una tira de jamón y queso en el centro de cada ovalo. Enrollar formando los cachitos.",
+                    "Colocar los cachitos en una bandeja engrasada, dejar levar 30 minutos más.",
+                    "Precalentar el horno a 180°C. Hornear por 18-20 minutos hasta dorar.",
+                    "Sacar del horno y pincelar con mantequilla derretida. Servir caliente."
+                ]
+            },
+            {
+                id: 2,
+                nombre: "Pan de Jamón",
+                categoria: "Navideño / Especial",
+                imagen: "https://i.ibb.co/JWQf6Zfg/pan-de-jamon.jpg", // URL ACTUALIZADA
+                descripcion: "Tradicional pan relleno de jamón, tocineta, pasas y aceitunas. Imprescindible en las navidades venezolanas.",
+                tiempoPreparacion: 180,
+                tiempoCoccion: 40,
+                dificultad: "Media-Alta",
+                rendimiento: "4 panes (8 porciones cada uno)",
+                icono: "fa-bacon",
+                ingredientes: [
+                    { nombre: "Harina de trigo", cantidad: 1000, unidad: "g", precioPorUnidad: 0.80, unidadCompra: "kg", notas: "Fuerza" },
+                    { nombre: "Leche", cantidad: 500, unidad: "ml", precioPorUnidad: 1.00, unidadCompra: "L", notas: "Tibia" },
+                    { nombre: "Mantequilla", cantidad: 200, unidad: "g", precioPorUnidad: 8.00, unidadCompra: "kg", notas: "Pomada" },
+                    { nombre: "Azúcar", cantidad: 100, unidad: "g", precioPorUnidad: 0.90, unidadCompra: "kg", notas: "Blanca" },
+                    { nombre: "Sal", cantidad: 20, unidad: "g", precioPorUnidad: 0.50, unidadCompra: "kg", notas: "Fina" },
+                    { nombre: "Levadura fresca", cantidad: 50, unidad: "g", precioPorUnidad: 15.00, unidadCompra: "kg", notas: "Fresca" },
+                    { nombre: "Huevos", cantidad: 4, unidad: "unidades", precioPorUnidad: 0.25, unidadCompra: "unidad", notas: "Grandes" },
+                    { nombre: "Jamón planchado", cantidad: 800, unidad: "g", precioPorUnidad: 18.00, unidadCompra: "kg", notas: "Fino" },
+                    { nombre: "Tocineta", cantidad: 400, unidad: "g", precioPorUnidad: 20.00, unidadCompra: "kg", notas: "Ahumada" },
+                    { nombre: "Pasas", cantidad: 200, unidad: "g", precioPorUnidad: 8.00, unidadCompra: "kg", notas: "Sin semillas" },
+                    { nombre: "Aceitunas verdes", cantidad: 150, unidad: "g", precioPorUnidad: 10.00, unidadCompra: "kg", notas: "Rellenas" }
+                ],
+                instrucciones: [
+                    "Disolver la levadura en la leche tibia con una cucharada de azúcar. Dejar activar 10 minutos.",
+                    "En un bol grande, mezclar la harina, sal y azúcar restante. Hacer un hueco en el centro.",
+                    "Agregar los huevos, mantequilla y la mezcla de levadura. Amasar vigorosamente por 20 minutos.",
+                    "Cubrir y dejar levar por 2 horas en lugar tibio hasta triplicar su volumen.",
+                    "Dividir la masa en 4 partes. Estirar cada parte en rectángulo de 30x40 cm.",
+                    "Distribuir el jamón, tocineta, pasas y aceitunas uniformemente sobre cada rectángulo.",
+                    "Enrollar cuidadosamente desde el lado más largo, apretando para que no queden huecos.",
+                    "Colocar en bandejas engrasadas, dejar levar 1 hora más. Precalentar horno a 180°C.",
+                    "Pintar con huevo batido y hornear por 35-40 minutos hasta dorar completamente.",
+                    "Sacar del horno y pintar con aceite de oliva. Enfriar sobre rejilla."
+                ]
+            },
+            {
+                id: 3,
+                nombre: "Tequeños",
+                categoria: "Pasapalo / Entrante",
+                imagen: "https://i.ibb.co/fd0KjZBs/teque-os.jpg", // URL ACTUALIZADA
+                descripcion: "Palitos de masa de harina de trigo rellenos de queso blanco, fritos hasta quedar dorados y crujientes por fuera.",
+                tiempoPreparacion: 60,
+                tiempoCoccion: 30,
+                dificultad: "Media",
+                rendimiento: "40 unidades",
+                icono: "fa-cheese",
+                ingredientes: [
+                    { nombre: "Harina de trigo", cantidad: 500, unidad: "g", precioPorUnidad: 0.80, unidadCompra: "kg", notas: "Todo uso" },
+                    { nombre: "Agua", cantidad: 250, unidad: "ml", precioPorUnidad: 0, unidadCompra: "L", notas: "Tibia" },
+                    { nombre: "Mantequilla", cantidad: 100, unidad: "g", precioPorUnidad: 8.00, unidadCompra: "kg", notas: "Derretida" },
+                    { nombre: "Sal", cantidad: 10, unidad: "g", precioPorUnidad: 0.50, unidadCompra: "kg", notas: "Fina" },
+                    { nombre: "Huevo", cantidad: 1, unidad: "unidad", precioPorUnidad: 0.25, unidadCompra: "unidad", notas: "Grande" },
+                    { nombre: "Queso blanco", cantidad: 600, unidad: "g", precioPorUnidad: 10.00, unidadCompra: "kg", notas: "Para freír" },
+                    { nombre: "Aceite vegetal", cantidad: 1000, unidad: "ml", precioPorUnidad: 2.00, unidadCompra: "L", notas: "Para freír" }
+                ],
+                instrucciones: [
+                    "En un bol, mezclar la harina con la sal. Hacer un hueco en el centro.",
+                    "Agregar el agua tibia, huevo y mantequilla derretida. Mezclar hasta formar una masa.",
+                    "Amasar por 10 minutos hasta que quede suave y elástica. Cubrir y reposar 30 minutos.",
+                    "Cortar el queso en tiras de aproximadamente 1x1x8 cm.",
+                    "Dividir la masa en 40 porciones iguales. Estirar cada porción muy fina.",
+                    "Envolver cada tira de queso con la masa, sellando bien los extremos.",
+                    "Calentar abundante aceite a 180°C en una freidora o olla profunda.",
+                    "Freír los tequeños en lotes pequeños por 3-4 minutos hasta dorar uniformemente.",
+                    "Escurrir sobre papel absorbente. Servir calientes con salsa de ajo o guasacaca."
+                ]
+            },
+            {
+                id: 4,
+                nombre: "Empanadas Venezolanas",
+                categoria: "Comida Rápida / Plato Principal",
+                imagen: "https://i.ibb.co/PGKdc3Ld/empanada-carne-mechada-768x525-1.jpg", // URL ACTUALIZADA
+                descripcion: "Empanadas fritas de harina de maíz rellenas de carne, pollo, queso o caraotas. Tradición culinaria venezolana.",
+                tiempoPreparacion: 90,
+                tiempoCoccion: 45,
+                dificultad: "Media",
+                rendimiento: "20 empanadas",
+                icono: "fa-drumstick-bite",
+                ingredientes: [
+                    { nombre: "Harina de maíz", cantidad: 500, unidad: "g", precioPorUnidad: 1.50, unidadCompra: "kg", notas: "Precocida" },
+                    { nombre: "Agua", cantidad: 600, unidad: "ml", precioPorUnidad: 0, unidadCompra: "L", notas: "Tibia" },
+                    { nombre: "Sal", cantidad: 15, unidad: "g", precioPorUnidad: 0.50, unidadCompra: "kg", notas: "Al gusto" },
+                    { nombre: "Carne molida", cantidad: 500, unidad: "g", precioPorUnidad: 12.00, unidadCompra: "kg", notas: "Res/puerco" },
+                    { nombre: "Cebolla", cantidad: 2, unidad: "unidades", precioPorUnidad: 0.60, unidadCompra: "kg", notas: "Picada fina" },
+                    { nombre: "Pimiento", cantidad: 1, unidad: "unidad", precioPorUnidad: 1.50, unidadCompra: "kg", notas: "Rojo" },
+                    { nombre: "Ajo", cantidad: 4, unidad: "dientes", precioPorUnidad: 3.00, unidadCompra: "kg", notas: "Picado" },
+                    { nombre: "Tomate", cantidad: 2, unidad: "unidades", precioPorUnidad: 2.00, unidadCompra: "kg", notas: "Triturado" },
+                    { nombre: "Aceitunas", cantidad: 100, unidad: "g", precioPorUnidad: 10.00, unidadCompra: "kg", notas: "Picadas" }
+                ],
+                instrucciones: [
+                    "Preparar la masa: mezclar harina de maíz con sal. Agregar agua tibia poco a poco hasta formar una masa manejable.",
+                    "Amasar por 5 minutos, cubrir y dejar reposar mientras se prepara el relleno.",
+                    "Para el relleno: sofreír cebolla, ajo y pimiento en aceite hasta ablandar.",
+                    "Agregar la carne molida y cocinar hasta dorar. Añadir tomate y aceitunas.",
+                    "Cocinar a fuego medio 15 minutos. Rectificar sal y dejar enfriar.",
+                    "Formar bolitas de masa del tamaño de una pelota de golf. Aplanar entre dos plásticos.",
+                    "Colocar una cucharada de relleno en el centro, doblar y sellar los bordes.",
+                    "Calentar abundante aceite a 180°C. Freír empanadas por 3-4 minutos por lado hasta dorar.",
+                    "Escurrir sobre papel absorbente. Servir calientes con salsa picante."
+                ]
+            },
+            {
+                id: 5,
+                nombre: "Quesillo Venezolano",
+                categoria: "Postre Tradicional",
+                imagen: "https://i.ibb.co/4wdZB0C7/quesillo-casero.jpg", // URL ACTUALIZADA
+                descripcion: "El flan venezolano por excelencia. Crema de huevo con leche condensada y un delicioso caramelo líquido.",
+                tiempoPreparacion: 20,
+                tiempoCoccion: 60,
+                dificultad: "Fácil",
+                rendimiento: "10 porciones",
+                icono: "fa-egg",
+                ingredientes: [
+                    { nombre: "Huevos", cantidad: 6, unidad: "unidades", precioPorUnidad: 0.25, unidadCompra: "unidad", notas: "Grandes" },
+                    { nombre: "Leche condensada", cantidad: 1, unidad: "lata", precioPorUnidad: 2.50, unidadCompra: "lata", notas: "400g" },
+                    { nombre: "Leche líquida", cantidad: 400, unidad: "ml", precioPorUnidad: 1.00, unidadCompra: "L", notas: "Entera" },
+                    { nombre: "Esencia de vainilla", cantidad: 10, unidad: "ml", precioPorUnidad: 15.00, unidadCompra: "L", notas: "Natural" },
+                    { nombre: "Azúcar", cantidad: 200, unidad: "g", precioPorUnidad: 0.90, unidadCompra: "kg", notas: "Para caramelo" }
+                ],
+                instrucciones: [
+                    "Preparar el caramelo: derretir el azúcar en una olla a fuego medio sin remover.",
+                    "Cuando esté dorado, agregar agua con cuidado. Mezclar y verter en el molde.",
+                    "Extender el caramelo por todo el molde. Reservar.",
+                    "En la licuadora, mezclar los huevos, leche condensada, leche líquida y vainilla.",
+                    "Licuar por 2 minutos hasta obtener una mezcla homogénea y sin burbujas.",
+                    "Verter la mezcla en el molde caramelizado. Cubrir con papel aluminio.",
+                    "Colocar el molde en baño maría en horno precalentado a 180°C.",
+                    "Hornear por 50-60 minutos o hasta que al insertar un cuchillo salga limpio.",
+                    "Dejar enfriar a temperatura ambiente, luego refrigerar mínimo 4 horas.",
+                    "Desmoldar cuidadosamente sobre un plato. Servir frío."
+                ]
+            }
+        ];
+
+        // =============================================
+        // VARIABLES GLOBALES
+        // =============================================
+        let especialidadActual = null;
+        let calculosGuardados = [];
+
+        // =============================================
+        // FUNCIONES DE INICIALIZACIÓN
+        // =============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarEspecialidades();
+            
+            // Seleccionar primera especialidad por defecto
+            if (especialidades.length > 0) {
+                seleccionarEspecialidad(especialidades[0]);
+            }
+        });
+
+        function cargarEspecialidades() {
+            const listaEspecialidades = document.getElementById('listaEspecialidades');
+            listaEspecialidades.innerHTML = '';
+            
+            especialidades.forEach(especialidad => {
+                const item = document.createElement('div');
+                item.className = 'especialidad-item';
+                item.onclick = () => seleccionarEspecialidad(especialidad);
+                
+                item.innerHTML = `
+                    <div class="especialidad-icono">
+                        <i class="fas ${especialidad.icono}"></i>
+                    </div>
+                    <div class="especialidad-info">
+                        <h3>${especialidad.nombre}</h3>
+                        <div class="tipo">${especialidad.categoria}</div>
+                    </div>
+                `;
+                
+                listaEspecialidades.appendChild(item);
+            });
+        }
+
+        // =============================================
+        // FUNCIONES DE SELECCIÓN Y VISUALIZACIÓN
+        // =============================================
+        function seleccionarEspecialidad(especialidad) {
+            especialidadActual = especialidad;
+            
+            // Actualizar UI
+            const items = document.querySelectorAll('.especialidad-item');
+            items.forEach(item => {
+                item.classList.remove('activa');
+            });
+            
+            // Encontrar y activar el item correcto
+            event.currentTarget.classList.add('activa');
+            
+            // Actualizar información principal
+            document.getElementById('nombreEspecialidad').textContent = especialidad.nombre;
+            document.getElementById('categoriaEspecialidad').textContent = especialidad.categoria;
+            document.getElementById('imagenEspecialidad').src = especialidad.imagen;
+            document.getElementById('imagenEspecialidad').alt = especialidad.nombre;
+            
+            // Actualizar pestaña Receta
+            actualizarPestanaReceta();
+            
+            // Actualizar pestaña Ingredientes
+            actualizarPestanaIngredientes();
+            
+            // Actualizar pestaña Calculadora
+            actualizarPestanaCalculadora();
+            
+            // Cambiar a pestaña Receta
+            cambiarPestana('receta');
+            
+            mostrarAlerta(`${especialidad.nombre} seleccionada`, 'exito');
+        }
+
+        function actualizarPestanaReceta() {
+            if (!especialidadActual) return;
+            
+            document.getElementById('descripcionReceta').textContent = especialidadActual.descripcion;
+            document.getElementById('tiempoPreparacion').textContent = especialidadActual.tiempoPreparacion + ' min';
+            document.getElementById('tiempoCoccion').textContent = especialidadActual.tiempoCoccion + ' min';
+            document.getElementById('dificultad').textContent = especialidadActual.dificultad;
+            document.getElementById('rendimiento').textContent = especialidadActual.rendimiento;
+            
+            // Instrucciones
+            const listaInstrucciones = document.getElementById('listaInstrucciones');
+            listaInstrucciones.innerHTML = '';
+            especialidadActual.instrucciones.forEach(instruccion => {
+                const li = document.createElement('li');
+                li.className = 'paso-instruccion';
+                li.textContent = instruccion;
+                listaInstrucciones.appendChild(li);
+            });
+        }
+
+        function actualizarPestanaIngredientes() {
+            if (!especialidadActual) return;
+            
+            const listaGridIngredientes = document.getElementById('listaGridIngredientes');
+            listaGridIngredientes.innerHTML = '';
+            
+            especialidadActual.ingredientes.forEach(ingrediente => {
+                const div = document.createElement('div');
+                div.className = 'item-ingrediente';
+                if (ingrediente.precioPorUnidad > 8) div.className += ' caro';
+                
+                div.innerHTML = `
+                    <div class="nombre-ingrediente">
+                        ${ingrediente.nombre}
+                        <small style="display: block; color: #666; font-style: italic;">${ingrediente.notas}</small>
+                    </div>
+                    <div class="cantidad-ingrediente">
+                        ${ingrediente.cantidad} ${ingrediente.unidad}
+                    </div>
+                `;
+                
+                listaGridIngredientes.appendChild(div);
+            });
+        }
+
+        function actualizarPestanaCalculadora() {
+            if (!especialidadActual) return;
+            
+            const inputsIngredientes = document.getElementById('inputsIngredientes');
+            inputsIngredientes.innerHTML = '';
+            
+            // Determinar unidades por lote del rendimiento
+            let unidadesLote = 1;
+            if (especialidadActual.rendimiento.includes('unidades')) {
+                const match = especialidadActual.rendimiento.match(/(\d+)\s*unidades/);
+                unidadesLote = match ? parseInt(match[1]) : 1;
+            } else if (especialidadActual.rendimiento.includes('porciones')) {
+                const match = especialidadActual.rendimiento.match(/(\d+)\s*porciones/);
+                unidadesLote = match ? parseInt(match[1]) : 1;
+            } else if (especialidadActual.rendimiento.includes('panes')) {
+                const match = especialidadActual.rendimiento.match(/(\d+)\s*panes/);
+                unidadesLote = match ? parseInt(match[1]) * 8 : 1;
+            }
+            
+            // Establecer valores por defecto
+            document.getElementById('unidadesLote').value = unidadesLote;
+            document.getElementById('tiempoUso').value = especialidadActual.tiempoCoccion;
+            document.getElementById('tiempoElaboracion').value = especialidadActual.tiempoPreparacion + especialidadActual.tiempoCoccion;
+            
+            // Crear inputs para cada ingrediente
+            especialidadActual.ingredientes.forEach((ingrediente, index) => {
+                const div = document.createElement('div');
+                div.className = 'fila-entrada';
+                
+                // Determinar cantidad de compra por defecto
+                let cantidadCompraDefault = 1;
+                if (ingrediente.unidadCompra === 'kg' && ingrediente.unidad === 'g') {
+                    cantidadCompraDefault = 1; // 1 kg
+                } else if (ingrediente.unidadCompra === 'L' && ingrediente.unidad === 'ml') {
+                    cantidadCompraDefault = 1; // 1 L
+                } else if (ingrediente.unidadCompra === 'unidad') {
+                    cantidadCompraDefault = Math.max(1, ingrediente.cantidad);
+                } else if (ingrediente.unidadCompra === 'lata') {
+                    cantidadCompraDefault = 1;
+                }
+                
+                div.innerHTML = `
+                    <label>${ingrediente.nombre}</label>
+                    <small>Receta usa: ${ingrediente.cantidad} ${ingrediente.unidad}</small>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 5px;">
+                        <div class="con-entrada-unidad">
+                            <input type="number" 
+                                   id="precioIngrediente_${index}" 
+                                   value="${ingrediente.precioPorUnidad.toFixed(2)}" 
+                                   step="0.01" 
+                                   min="0" 
+                                   placeholder="Precio"
+                                   class="campo-requerido">
+                            <span class="unidad">€/${ingrediente.unidadCompra}</span>
+                        </div>
+                        <div class="con-entrada-unidad">
+                            <input type="number" 
+                                   id="cantidadComprada_${index}" 
+                                   value="${cantidadCompraDefault}" 
+                                   step="0.01" 
+                                   min="0.01" 
+                                   placeholder="Cantidad"
+                                   class="campo-requerido">
+                            <span class="unidad">${ingrediente.unidadCompra}</span>
+                        </div>
+                    </div>
+                `;
+                
+                inputsIngredientes.appendChild(div);
+            });
+        }
+
+        // =============================================
+        // FUNCIONES DE NAVEGACIÓN
+        // =============================================
+        function cambiarPestana(nombrePestana) {
+            // Ocultar todas las pestañas
+            document.querySelectorAll('.contenido-pestana').forEach(pestana => {
+                pestana.classList.remove('activa');
+            });
+            
+            // Desactivar todas las pestañas
+            document.querySelectorAll('.pestana').forEach(pestana => {
+                pestana.classList.remove('activa');
+            });
+            
+            // Mostrar la pestaña seleccionada
+            document.getElementById(nombrePestana).classList.add('activa');
+            
+            // Activar el botón correspondiente
+            event.currentTarget.classList.add('activa');
+        }
+
+        // =============================================
+        // FUNCIONES DE CÁLCULO CON DESGLOSE DETALLADO
+        // =============================================
+        function calcularCostos() {
+            if (!especialidadActual) {
+                mostrarAlerta('Selecciona una especialidad primero', 'error');
+                return;
+            }
+            
+            try {
+                // OBTENER VALORES DE LOS CAMPOS
+                const unidadesLote = parseFloat(document.getElementById('unidadesLote').value) || 1;
+                const potenciaEquipo = parseFloat(document.getElementById('potenciaEquipo').value) || 2.0;
+                const tiempoUsoMinutos = parseFloat(document.getElementById('tiempoUso').value) || 20;
+                const precioKwh = parseFloat(document.getElementById('precioElectricidad').value) || 0.15;
+                const salarioHora = parseFloat(document.getElementById('salarioHora').value) || 12.00;
+                const tiempoElaboracionMinutos = parseFloat(document.getElementById('tiempoElaboracion').value) || 120;
+                const costoEmpaque = parseFloat(document.getElementById('costoEmpaque').value) || 0.10;
+                const otrosCostos = parseFloat(document.getElementById('otrosCostos').value) || 0.20;
+                
+                // VALIDACIONES BÁSICAS
+                if (unidadesLote <= 0) {
+                    mostrarAlerta('El número de unidades por lote debe ser mayor a 0', 'error');
+                    return;
+                }
+                
+                // 1. CALCULAR COSTOS DE INGREDIENTES POR LOTE CON DESGLOSE
+                let costoTotalIngredientesLote = 0;
+                let desgloseIngredientesHTML = '';
+                let detalleCalculos = [];
+                
+                especialidadActual.ingredientes.forEach((ingrediente, index) => {
+                    const precioCompra = parseFloat(document.getElementById(`precioIngrediente_${index}`).value) || ingrediente.precioPorUnidad;
+                    const cantidadComprada = parseFloat(document.getElementById(`cantidadComprada_${index}`).value) || 1;
+                    
+                    // Validar valores
+                    if (precioCompra < 0 || cantidadComprada <= 0) {
+                        throw new Error(`Valores inválidos para ${ingrediente.nombre}`);
+                    }
+                    
+                    // CONVERTIR cantidad de receta a la unidad de compra
+                    let cantidadRecetaConvertida = ingrediente.cantidad;
+                    let conversionExplicacion = '';
+                    
+                    if (ingrediente.unidad === 'g' && ingrediente.unidadCompra === 'kg') {
+                        // De gramos a kilogramos
+                        cantidadRecetaConvertida = ingrediente.cantidad / 1000;
+                        conversionExplicacion = `${ingrediente.cantidad}g ÷ 1000 = ${cantidadRecetaConvertida.toFixed(3)}kg`;
+                    } else if (ingrediente.unidad === 'ml' && ingrediente.unidadCompra === 'L') {
+                        // De mililitros a litros
+                        cantidadRecetaConvertida = ingrediente.cantidad / 1000;
+                        conversionExplicacion = `${ingrediente.cantidad}ml ÷ 1000 = ${cantidadRecetaConvertida.toFixed(3)}L`;
+                    } else if (ingrediente.unidad === 'dientes' && ingrediente.unidadCompra === 'kg') {
+                        // Aproximación: 1 diente de ajo ≈ 5g
+                        const gramos = ingrediente.cantidad * 5;
+                        cantidadRecetaConvertida = gramos / 1000;
+                        conversionExplicacion = `${ingrediente.cantidad} dientes × 5g/diente = ${gramos}g ÷ 1000 = ${cantidadRecetaConvertida.toFixed(3)}kg`;
+                    } else if (ingrediente.unidad === ingrediente.unidadCompra) {
+                        // Mismas unidades
+                        conversionExplicacion = `${ingrediente.cantidad}${ingrediente.unidad} (misma unidad)`;
+                    } else {
+                        // Para otras combinaciones
+                        conversionExplicacion = `${ingrediente.cantidad}${ingrediente.unidad} (sin conversión necesaria)`;
+                    }
+                    
+                    // FÓRMULA CORRECTA: (cantidad receta / cantidad comprada) × precio compra
+                    const costoIngredienteLote = (cantidadRecetaConvertida / cantidadComprada) * precioCompra;
+                    costoTotalIngredientesLote += costoIngredienteLote;
+                    
+                    // Guardar detalle para mostrar
+                    detalleCalculos.push({
+                        nombre: ingrediente.nombre,
+                        cantidadReceta: ingrediente.cantidad,
+                        unidadReceta: ingrediente.unidad,
+                        cantidadComprada: cantidadComprada,
+                        unidadCompra: ingrediente.unidadCompra,
+                        precioCompra: precioCompra,
+                        conversion: conversionExplicacion,
+                        costo: costoIngredienteLote,
+                        calculo: `(${cantidadRecetaConvertida.toFixed(3)} ${ingrediente.unidadCompra} ÷ ${cantidadComprada} ${ingrediente.unidadCompra}) × ${precioCompra.toFixed(2)}€`
+                    });
+                });
+                
+                // Generar HTML del desglose detallado
+                let totalDesglose = 0;
+                desgloseIngredientesHTML = '<h5 style="color: var(--azul); margin-bottom: 15px;">Cálculo Detallado de Ingredientes:</h5>';
+                
+                detalleCalculos.forEach((item, index) => {
+                    totalDesglose += item.costo;
+                    desgloseIngredientesHTML += `
+                        <div class="item-desglose-detallado">
+                            <div class="nombre-ingrediente-desglose">${index + 1}. ${item.nombre}</div>
+                            <div class="calculo-detallado">
+                                <strong>Cantidad en receta:</strong> ${item.cantidadReceta} ${item.unidadReceta}<br>
+                                <strong>Conversión:</strong> ${item.conversion}<br>
+                                <strong>Cantidad comprada:</strong> ${item.cantidadComprada} ${item.unidadCompra}<br>
+                                <strong>Precio compra:</strong> ${item.precioCompra.toFixed(2)}€/${item.unidadCompra}<br>
+                                <strong>Cálculo:</strong> ${item.calculo}<br>
+                                <div class="resultado-calculo">= ${item.costo.toFixed(2)}€</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                // Agregar total de ingredientes
+                desgloseIngredientesHTML += `
+                    <div class="total-parcial">
+                        <strong>TOTAL INGREDIENTES POR LOTE:</strong> ${costoTotalIngredientesLote.toFixed(2)}€
+                    </div>
+                `;
+                
+                // 2. CALCULAR COSTO DE ENERGÍA POR LOTE
+                const tiempoUsoHoras = tiempoUsoMinutos / 60;
+                const costoEnergiaLote = potenciaEquipo * tiempoUsoHoras * precioKwh;
+                
+                // Agregar cálculo de energía al desglose
+                desgloseIngredientesHTML += `
+                    <div style="margin-top: 20px;">
+                        <h5 style="color: var(--azul); margin-bottom: 15px;">Cálculo de Energía:</h5>
+                        <div class="item-desglose-detallado">
+                            <div class="nombre-ingrediente-desglose">Energía Eléctrica</div>
+                            <div class="calculo-detallado">
+                                <strong>Potencia del equipo:</strong> ${potenciaEquipo} kW<br>
+                                <strong>Tiempo de uso:</strong> ${tiempoUsoMinutos} min = ${tiempoUsoHoras.toFixed(2)} horas<br>
+                                <strong>Precio electricidad:</strong> ${precioKwh.toFixed(2)}€/kWh<br>
+                                <strong>Cálculo:</strong> ${potenciaEquipo}kW × ${tiempoUsoHoras.toFixed(2)}h × ${precioKwh.toFixed(2)}€/kWh<br>
+                                <div class="resultado-calculo">= ${costoEnergiaLote.toFixed(2)}€</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 3. CALCULAR COSTO DE MANO DE OBRA POR LOTE
+                const tiempoElaboracionHoras = tiempoElaboracionMinutos / 60;
+                const costoManoObraLote = salarioHora * tiempoElaboracionHoras;
+                
+                // Agregar cálculo de mano de obra al desglose
+                desgloseIngredientesHTML += `
+                    <div style="margin-top: 20px;">
+                        <h5 style="color: var(--azul); margin-bottom: 15px;">Cálculo de Mano de Obra:</h5>
+                        <div class="item-desglose-detallado">
+                            <div class="nombre-ingrediente-desglose">Mano de Obra</div>
+                            <div class="calculo-detallado">
+                                <strong>Salario por hora:</strong> ${salarioHora.toFixed(2)}€/h<br>
+                                <strong>Tiempo de elaboración:</strong> ${tiempoElaboracionMinutos} min = ${tiempoElaboracionHoras.toFixed(2)} horas<br>
+                                <strong>Cálculo:</strong> ${salarioHora.toFixed(2)}€/h × ${tiempoElaboracionHoras.toFixed(2)}h<br>
+                                <div class="resultado-calculo">= ${costoManoObraLote.toFixed(2)}€</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 4. CALCULAR COSTOS INDIRECTOS POR LOTE
+                const costosIndirectosLote = (costoEmpaque + otrosCostos) * unidadesLote;
+                
+                // Agregar cálculo de costos indirectos al desglose
+                desgloseIngredientesHTML += `
+                    <div style="margin-top: 20px;">
+                        <h5 style="color: var(--azul); margin-bottom: 15px;">Cálculo de Costos Indirectos:</h5>
+                        <div class="item-desglose-detallado">
+                            <div class="nombre-ingrediente-desglose">Costos Indirectos</div>
+                            <div class="calculo-detallado">
+                                <strong>Costo empaque por unidad:</strong> ${costoEmpaque.toFixed(2)}€<br>
+                                <strong>Otros costos por unidad:</strong> ${otrosCostos.toFixed(2)}€<br>
+                                <strong>Unidades por lote:</strong> ${unidadesLote}<br>
+                                <strong>Cálculo:</strong> (${costoEmpaque.toFixed(2)}€ + ${otrosCostos.toFixed(2)}€) × ${unidadesLote} unidades<br>
+                                <div class="resultado-calculo">= ${costosIndirectosLote.toFixed(2)}€</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Actualizar desglose detallado
+                document.getElementById('detalleCalculosIngredientes').innerHTML = desgloseIngredientesHTML;
+                document.getElementById('desgloseDetallado').classList.add('mostrar');
+                
+                // 5. CALCULAR COSTO TOTAL DEL LOTE
+                const costoTotalLote = costoTotalIngredientesLote + costoEnergiaLote + costoManoObraLote + costosIndirectosLote;
+                
+                // Agregar total del lote al desglose
+                const totalDesgloseHTML = `
+                    <div class="total-parcial" style="margin-top: 20px; background: var(--amarillo);">
+                        <strong>TOTAL DEL LOTE (${unidadesLote} unidades):</strong> ${costoTotalLote.toFixed(2)}€<br>
+                        <small>Ingredientes: ${costoTotalIngredientesLote.toFixed(2)}€ + Energía: ${costoEnergiaLote.toFixed(2)}€ + Mano de obra: ${costoManoObraLote.toFixed(2)}€ + Indirectos: ${costosIndirectosLote.toFixed(2)}€</small>
+                    </div>
+                `;
+                
+                document.getElementById('detalleCalculosIngredientes').innerHTML += totalDesgloseHTML;
+                
+                // 6. CALCULAR COSTO POR UNIDAD
+                const costoPorUnidad = costoTotalLote / unidadesLote;
+                
+                // 7. CALCULAR PRECIO DE VENTA CON 30% DE MARGEN
+                const margenDeseado = 0.30;
+                const precioVentaPorUnidad = costoPorUnidad / (1 - margenDeseado);
+                
+                // Agregar cálculo del precio de venta al desglose
+                const precioVentaHTML = `
+                    <div style="margin-top: 20px;">
+                        <h5 style="color: var(--verde); margin-bottom: 15px;">Cálculo del Precio de Venta:</h5>
+                        <div class="item-desglose-detallado">
+                            <div class="nombre-ingrediente-desglose">Precio de Venta por Unidad</div>
+                            <div class="calculo-detallado">
+                                <strong>Costo por unidad:</strong> ${costoPorUnidad.toFixed(2)}€<br>
+                                <strong>Margen deseado:</strong> 30% (0.30)<br>
+                                <strong>Fórmula:</strong> Precio = Costo ÷ (1 - Margen)<br>
+                                <strong>Cálculo:</strong> ${costoPorUnidad.toFixed(2)}€ ÷ (1 - 0.30)<br>
+                                <div class="resultado-calculo">= ${precioVentaPorUnidad.toFixed(2)}€</div>
+                            </div>
+                        </div>
+                        <div class="item-desglose-detallado">
+                            <div class="nombre-ingrediente-desglose">Verificación del 30% de Margen</div>
+                            <div class="calculo-detallado">
+                                <strong>Precio de venta:</strong> ${precioVentaPorUnidad.toFixed(2)}€<br>
+                                <strong>Costo por unidad:</strong> ${costoPorUnidad.toFixed(2)}€<br>
+                                <strong>Ganancia por unidad:</strong> ${precioVentaPorUnidad.toFixed(2)}€ - ${costoPorUnidad.toFixed(2)}€ = ${(precioVentaPorUnidad - costoPorUnidad).toFixed(2)}€<br>
+                                <strong>Margen real:</strong> (${(precioVentaPorUnidad - costoPorUnidad).toFixed(2)}€ ÷ ${precioVentaPorUnidad.toFixed(2)}€) × 100<br>
+                                <div class="resultado-calculo">= ${((precioVentaPorUnidad - costoPorUnidad) / precioVentaPorUnidad * 100).toFixed(1)}% ✓</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('detalleCalculosIngredientes').innerHTML += precioVentaHTML;
+                
+                // 8. CALCULAR GANANCIA POR UNIDAD
+                const gananciaPorUnidad = precioVentaPorUnidad - costoPorUnidad;
+                
+                // 9. CALCULAR MARGEN PORCENTUAL REAL
+                const margenPorcentual = (gananciaPorUnidad / precioVentaPorUnidad) * 100;
+                
+                // MOSTRAR RESULTADOS
+                mostrarResultados({
+                    costoPorUnidad,
+                    precioVentaPorUnidad,
+                    gananciaPorUnidad,
+                    margenPorcentual,
+                    costoTotalIngredientesLote,
+                    costoEnergiaLote,
+                    costoManoObraLote,
+                    costosIndirectosLote,
+                    costoTotalLote,
+                    unidadesLote
+                });
+                
+            } catch (error) {
+                mostrarAlerta(`Error en el cálculo: ${error.message}`, 'error');
+                console.error("Error en cálculo:", error);
+            }
+        }
+
+        function mostrarResultados(resultados) {
+            const contenedor = document.getElementById('contenedorResultados');
+            contenedor.classList.add('mostrar');
+            
+            // Scroll a los resultados
+            contenedor.scrollIntoView({ behavior: 'smooth' });
+            
+            // Actualizar subtítulo
+            document.getElementById('subtituloResultados').textContent = 
+                `${especialidadActual.nombre} - ${resultados.unidadesLote} unidades por lote`;
+            
+            // Actualizar valores principales
+            document.getElementById('valorCostoTotal').textContent = resultados.costoPorUnidad.toFixed(2) + '€';
+            document.getElementById('valorPrecioVenta').textContent = resultados.precioVentaPorUnidad.toFixed(2) + '€';
+            document.getElementById('valorGanancia').textContent = resultados.gananciaPorUnidad.toFixed(2) + '€';
+            document.getElementById('valorMargen').textContent = resultados.margenPorcentual.toFixed(1) + '%';
+            
+            // Actualizar desglose
+            document.getElementById('desgloseIngredientes').textContent = resultados.costoTotalIngredientesLote.toFixed(2) + '€';
+            document.getElementById('desgloseEnergia').textContent = resultados.costoEnergiaLote.toFixed(2) + '€';
+            document.getElementById('desgloseManoObra').textContent = resultados.costoManoObraLote.toFixed(2) + '€';
+            document.getElementById('desgloseIndirectos').textContent = resultados.costosIndirectosLote.toFixed(2) + '€';
+            document.getElementById('desgloseTotalLote').textContent = resultados.costoTotalLote.toFixed(2) + '€';
+            
+            // Mostrar alerta
+            const verificacion = (resultados.precioVentaPorUnidad * 0.30).toFixed(2);
+            mostrarAlerta(
+                `✅ Cálculo completado correctamente.<br>
+                • Precio de venta: ${resultados.precioVentaPorUnidad.toFixed(2)}€<br>
+                • Costo: ${resultados.costoPorUnidad.toFixed(2)}€<br>
+                • Ganancia: ${resultados.gananciaPorUnidad.toFixed(2)}€ (${resultados.margenPorcentual.toFixed(1)}% del precio)<br>
+                <small>Verificación: 30% de ${resultados.precioVentaPorUnidad.toFixed(2)}€ = ${verificacion}€ ✓</small>`, 
+                'exito'
+            );
+        }
+
+        // =============================================
+        // FUNCIONES AUXILIARES
+        // =============================================
+        function mostrarAlerta(mensaje, tipo = 'exito') {
+            const alerta = document.getElementById('alertaCalculo');
+            alerta.innerHTML = mensaje;
+            alerta.className = `alerta alerta-${tipo}`;
+            alerta.classList.add('mostrar');
+            
+            setTimeout(() => {
+                alerta.classList.remove('mostrar');
+            }, 8000);
+        }
+
+        function imprimirResultados() {
+            window.print();
+        }
+
+        function guardarCalculo() {
+            if (!especialidadActual) return;
+            
+            const resultados = {
+                fecha: new Date().toLocaleString(),
+                especialidad: especialidadActual.nombre,
+                costoPorUnidad: document.getElementById('valorCostoTotal').textContent,
+                precioVenta: document.getElementById('valorPrecioVenta').textContent,
+                ganancia: document.getElementById('valorGanancia').textContent,
+                margen: document.getElementById('valorMargen').textContent
+            };
+            
+            calculosGuardados.push(resultados);
+            
+            // Guardar en localStorage
+            localStorage.setItem('calculosGuardados', JSON.stringify(calculosGuardados));
+            
+            mostrarAlerta('Cálculo guardado en el historial', 'exito');
+        }
+
+        // Cargar cálculos guardados al iniciar
+        window.addEventListener('load', function() {
+            const guardados = localStorage.getItem('calculosGuardados');
+            if (guardados) {
+                calculosGuardados = JSON.parse(guardados);
+            }
+        });
+    </script>
+</body>
+</html>
