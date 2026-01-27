@@ -71,8 +71,8 @@
 
         /* BANDERA DE VENEZUELA CON 7 ESTRELLAS - TAMAÑO AUMENTADO */
         .bandera-venezuela {
-            width: 120px; /* Aumentado de 80px */
-            height: 90px; /* Aumentado de 60px */
+            width: 120px;
+            height: 90px;
             position: relative;
             border: 2px solid white;
             border-radius: 5px;
@@ -115,8 +115,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 90%; /* Aumentado para mejor distribución */
-            height: 60%; /* Aumentado para mejor visibilidad */
+            width: 90%;
+            height: 60%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -124,8 +124,8 @@
 
         .estrella {
             color: white;
-            font-size: 1.2rem; /* Aumentado de 0.8rem */
-            text-shadow: 0 0 3px rgba(0, 0, 0, 0.7); /* Mejorada sombra */
+            font-size: 1.2rem;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.7);
             position: relative;
             z-index: 2;
         }
@@ -1260,7 +1260,7 @@
                 id: 1,
                 nombre: "Cachitos Venezolanos",
                 categoria: "Desayuno / Merienda",
-                imagen: "https://i.ibb.co/mrNYZvCX/Cachitos-de-Jamon.jpg", // URL ACTUALIZADA
+                imagen: "https://i.ibb.co/mrNYZvCX/Cachitos-de-Jamon.jpg",
                 descripcion: "Deliciosos cachitos de jamón y queso, típicos del desayuno venezolano. Masa suave y esponjosa rellena de jamón y queso derretido.",
                 tiempoPreparacion: 120,
                 tiempoCoccion: 20,
@@ -1293,7 +1293,7 @@
                 id: 2,
                 nombre: "Pan de Jamón",
                 categoria: "Navideño / Especial",
-                imagen: "https://i.ibb.co/JWQf6Zfg/pan-de-jamon.jpg", // URL ACTUALIZADA
+                imagen: "https://i.ibb.co/JWQf6Zfg/pan-de-jamon.jpg",
                 descripcion: "Tradicional pan relleno de jamón, tocineta, pasas y aceitunas. Imprescindible en las navidades venezolanas.",
                 tiempoPreparacion: 180,
                 tiempoCoccion: 40,
@@ -1330,7 +1330,7 @@
                 id: 3,
                 nombre: "Tequeños",
                 categoria: "Pasapalo / Entrante",
-                imagen: "https://i.ibb.co/fd0KjZBs/teque-os.jpg", // URL ACTUALIZADA
+                imagen: "https://i.ibb.co/fd0KjZBs/teque-os.jpg",
                 descripcion: "Palitos de masa de harina de trigo rellenos de queso blanco, fritos hasta quedar dorados y crujientes por fuera.",
                 tiempoPreparacion: 60,
                 tiempoCoccion: 30,
@@ -1362,7 +1362,7 @@
                 id: 4,
                 nombre: "Empanadas Venezolanas",
                 categoria: "Comida Rápida / Plato Principal",
-                imagen: "https://i.ibb.co/PGKdc3Ld/empanada-carne-mechada-768x525-1.jpg", // URL ACTUALIZADA
+                imagen: "https://i.ibb.co/PGKdc3Ld/empanada-carne-mechada-768x525-1.jpg",
                 descripcion: "Empanadas fritas de harina de maíz rellenas de carne, pollo, queso o caraotas. Tradición culinaria venezolana.",
                 tiempoPreparacion: 90,
                 tiempoCoccion: 45,
@@ -1394,33 +1394,85 @@
             },
             {
                 id: 5,
-                nombre: "Quesillo Venezolano",
-                categoria: "Postre Tradicional",
-                imagen: "https://i.ibb.co/4wdZB0C7/quesillo-casero.jpg", // URL ACTUALIZADA
-                descripcion: "El flan venezolano por excelencia. Crema de huevo con leche condensada y un delicioso caramelo líquido.",
-                tiempoPreparacion: 20,
-                tiempoCoccion: 60,
-                dificultad: "Fácil",
-                rendimiento: "10 porciones",
-                icono: "fa-egg",
+                nombre: "Rollitos de Canela",
+                categoria: "Postre / Pan Dulce",
+                imagen: "https://i.ibb.co/p6m5dddp/rollitos.jpg",
+                descripcion: "Deliciosos rollitos de canela caseros, con una masa suave y esponjosa tipo brioche, rellenos de canela y azúcar morena, y cubiertos con un glaseado cremoso de queso crema. Perfectos para el desayuno o la merienda.",
+                tiempoPreparacion: 120,
+                tiempoCoccion: 25,
+                dificultad: "Media",
+                rendimiento: "12 rollos",
+                icono: "fa-cookie-bite",
                 ingredientes: [
-                    { nombre: "Huevos", cantidad: 6, unidad: "unidades", precioPorUnidad: 0.25, unidadCompra: "unidad", notas: "Grandes" },
-                    { nombre: "Leche condensada", cantidad: 1, unidad: "lata", precioPorUnidad: 2.50, unidadCompra: "lata", notas: "400g" },
-                    { nombre: "Leche líquida", cantidad: 400, unidad: "ml", precioPorUnidad: 1.00, unidadCompra: "L", notas: "Entera" },
-                    { nombre: "Esencia de vainilla", cantidad: 10, unidad: "ml", precioPorUnidad: 15.00, unidadCompra: "L", notas: "Natural" },
-                    { nombre: "Azúcar", cantidad: 200, unidad: "g", precioPorUnidad: 0.90, unidadCompra: "kg", notas: "Para caramelo" }
+                    { nombre: "Harina de trigo", cantidad: 500, unidad: "g", precioPorUnidad: 0.80, unidadCompra: "kg", notas: "Todo uso o de fuerza" },
+                    { nombre: "Leche", cantidad: 250, unidad: "ml", precioPorUnidad: 1.00, unidadCompra: "L", notas: "Tibia" },
+                    { nombre: "Levadura seca", cantidad: 12, unidad: "g", precioPorUnidad: 12.00, unidadCompra: "kg", notas: "Instantánea" },
+                    { nombre: "Azúcar blanca", cantidad: 80, unidad: "g", precioPorUnidad: 0.90, unidadCompra: "kg", notas: "Para la masa" },
+                    { nombre: "Mantequilla", cantidad: 80, unidad: "g", precioPorUnidad: 8.00, unidadCompra: "kg", notas: "Para la masa, temperatura ambiente" },
+                    { nombre: "Huevo", cantidad: 1, unidad: "unidad", precioPorUnidad: 0.25, unidadCompra: "unidad", notas: "Grande" },
+                    { nombre: "Sal", cantidad: 5, unidad: "g", precioPorUnidad: 0.50, unidadCompra: "kg", notas: "Fina" },
+                    { nombre: "Esencia de vainilla", cantidad: 5, unidad: "ml", precioPorUnidad: 15.00, unidadCompra: "L", notas: "Natural" },
+                    { nombre: "Azúcar morena", cantidad: 100, unidad: "g", precioPorUnidad: 1.00, unidadCompra: "kg", notas: "Para el relleno" },
+                    { nombre: "Canela en polvo", cantidad: 30, unidad: "g", precioPorUnidad: 10.00, unidadCompra: "kg", notas: "Para el relleno" },
+                    { nombre: "Mantequilla", cantidad: 50, unidad: "g", precioPorUnidad: 8.00, unidadCompra: "kg", notas: "Para el relleno, suavizada" },
+                    { nombre: "Queso crema", cantidad: 190, unidad: "g", precioPorUnidad: 6.00, unidadCompra: "kg", notas: "Tipo Philadelphia" },
+                    { nombre: "Azúcar glass", cantidad: 150, unidad: "g", precioPorUnidad: 1.20, unidadCompra: "kg", notas: "Azúcar flor" },
+                    { nombre: "Mantequilla", cantidad: 45, unidad: "g", precioPorUnidad: 8.00, unidadCompra: "kg", notas: "Para el glaseado, temperatura ambiente" },
+                    { nombre: "Crema espesa", cantidad: 120, unidad: "ml", precioPorUnidad: 2.00, unidadCompra: "L", notas: "Opcional, para humedad extra" }
                 ],
                 instrucciones: [
-                    "Preparar el caramelo: derretir el azúcar en una olla a fuego medio sin remover.",
-                    "Cuando esté dorado, agregar agua con cuidado. Mezclar y verter en el molde.",
-                    "Extender el caramelo por todo el molde. Reservar.",
-                    "En la licuadora, mezclar los huevos, leche condensada, leche líquida y vainilla.",
-                    "Licuar por 2 minutos hasta obtener una mezcla homogénea y sin burbujas.",
-                    "Verter la mezcla en el molde caramelizado. Cubrir con papel aluminio.",
-                    "Colocar el molde en baño maría en horno precalentado a 180°C.",
-                    "Hornear por 50-60 minutos o hasta que al insertar un cuchillo salga limpio.",
-                    "Dejar enfriar a temperatura ambiente, luego refrigerar mínimo 4 horas.",
-                    "Desmoldar cuidadosamente sobre un plato. Servir frío."
+                    "Activa la levadura: En un bol, mezcla la leche tibia con el azúcar y la levadura. Deja reposar 5-10 minutos hasta que espume.",
+                    "Prepara la masa: Añade el huevo, la mantequilla y la esencia de vainilla a la mezcla de levadura. Mezcla bien.",
+                    "Incorpora la harina y la sal poco a poco hasta formar una masa que se despegue de los bordes del bol.",
+                    "Amasa durante 8-10 minutos hasta que esté elástica y lisa. Coloca en un bol aceitado, cubre y deja levar en un lugar cálido hasta que duplique su tamaño (1-2 horas).",
+                    "Prepara el relleno: Mezcla el azúcar morena y la canela en polvo. Reserva.",
+                    "Estira la masa: Desinfla la masa y estírala con un rodillo en una superficie enharinada hasta formar un rectángulo de 40x30 cm.",
+                    "Unta la mantequilla suavizada sobre toda la masa y espolvorea uniformemente la mezcla de azúcar y canela.",
+                    "Enrolla la masa firmemente por el lado más largo. Corta en 12 rollos de 3-4 cm cada uno (usa hilo dental para un corte limpio).",
+                    "Coloca los rollos en un molde engrasado, dejando espacio entre ellos. Cubre y deja levar 30-45 minutos más.",
+                    "Precalienta el horno a 180°C. Si usas la crema espesa, viértela sobre los rollos antes de hornear.",
+                    "Hornea durante 20-25 minutos o hasta que estén ligeramente dorados.",
+                    "Prepara el glaseado: Bate el queso crema con la mantequilla, azúcar glass y vainilla hasta que esté suave. Añade leche si es necesario para ajustar consistencia.",
+                    "Aplica el glaseado sobre los rollitos aún tibios. Sirve calientes o a temperatura ambiente."
+                ]
+            },
+            {
+                id: 6,
+                nombre: "Golfeados",
+                categoria: "Pan Dulce Tradicional",
+                imagen: "https://i.ibb.co/rGfyCPLv/golfeados.jpg",
+                descripcion: "Pan dulce venezolano en forma de caracol, con miga esponjosa y un contraste único entre el dulce del papelón y el salado del queso blanco. Tradicional de la región andina.",
+                tiempoPreparacion: 150,
+                tiempoCoccion: 20,
+                dificultad: "Media",
+                rendimiento: "12-16 unidades",
+                icono: "fa-cookie-bite",
+                ingredientes: [
+                    { nombre: "Harina de trigo", cantidad: 550, unidad: "g", precioPorUnidad: 0.80, unidadCompra: "kg", notas: "De fuerza o todo uso" },
+                    { nombre: "Leche", cantidad: 180, unidad: "ml", precioPorUnidad: 1.00, unidadCompra: "L", notas: "Tibia" },
+                    { nombre: "Levadura seca", cantidad: 7.5, unidad: "g", precioPorUnidad: 12.00, unidadCompra: "kg", notas: "Instantánea" },
+                    { nombre: "Azúcar", cantidad: 65, unidad: "g", precioPorUnidad: 0.90, unidadCompra: "kg", notas: "Blanca" },
+                    { nombre: "Mantequilla", cantidad: 70, unidad: "g", precioPorUnidad: 8.00, unidadCompra: "kg", notas: "Temperatura ambiente" },
+                    { nombre: "Huevo", cantidad: 1, unidad: "unidad", precioPorUnidad: 0.25, unidadCompra: "unidad", notas: "Grande" },
+                    { nombre: "Semillas de anís dulce", cantidad: 1.5, unidad: "cdta", precioPorUnidad: 15.00, unidadCompra: "kg", notas: "Dulce" },
+                    { nombre: "Sal", cantidad: 1, unidad: "pizca", precioPorUnidad: 0.50, unidadCompra: "kg", notas: "Al gusto" },
+                    { nombre: "Papelón (panela)", cantidad: 475, unidad: "g", precioPorUnidad: 3.00, unidadCompra: "kg", notas: "225g rallado para relleno + 250g para melao" },
+                    { nombre: "Queso blanco rallado", cantidad: 350, unidad: "g", precioPorUnidad: 10.00, unidadCompra: "kg", notas: "Tipo llanero o duro" },
+                    { nombre: "Agua", cantidad: 120, unidad: "ml", precioPorUnidad: 0, unidadCompra: "L", notas: "Para el melao" },
+                    { nombre: "Clavos de olor", cantidad: 2, unidad: "unidades", precioPorUnidad: 25.00, unidadCompra: "kg", notas: "Opcional, para el melao" },
+                    { nombre: "Canela", cantidad: 1, unidad: "rajita", precioPorUnidad: 20.00, unidadCompra: "kg", notas: "Opcional, para el melao" },
+                    { nombre: "Bicarbonato de sodio", cantidad: 1, unidad: "pizca", precioPorUnidad: 2.00, unidadCompra: "kg", notas: "Para melao más fluido" }
+                ],
+                instrucciones: [
+                    "Activar la levadura: Mezclar la leche tibia con la levadura y una cucharada de azúcar. Dejar reposar 10-15 minutos hasta que espume.",
+                    "Preparar la masa: En un bol grande, mezclar la harina, el resto del azúcar, la sal y las semillas de anís. Añadir el huevo, la mantequilla y la mezcla de levadura. Amasar por 10 minutos hasta obtener una textura elástica y suave.",
+                    "Primer levado: Dejar reposar la masa en un bol engrasado, tapada, en un lugar cálido durante 1 hora o hasta que duplique su tamaño.",
+                    "Preparar el melao: Mientras la masa leva, en una olla pequeña colocar 250g de papelón, el agua y las especias. Llevar a fuego medio-bajo y dejar que el papelón se disuelva. Hervir por 8-10 minutos hasta obtener un almíbar ligero. Retirar, colar y añadir una pizca de bicarbonato si se desea. Reservar.",
+                    "Estirar y rellenar: Extender la masa con un rodillo formando un rectángulo (aprox. 1/2 cm de grosor). Barnizar con un poco de mantequilla o el melao reservado, y esparcir generosamente 225g de papelón rallado y el queso.",
+                    "Formar los rollos: Enrollar la masa por el lado más largo (como un brazo gitano) y cortar rodajas de 2-3 cm de ancho. Colocarlas en una bandeja engrasada, dejando poco espacio entre ellas para que se unan al crecer.",
+                    "Segundo levado: Dejar reposar los rollos en la bandeja por 30-45 minutos.",
+                    "Horneado: Hornear a 180°C durante 15-20 minutos. A mitad de cocción o al salir, barnizar generosamente con el melao de papelón para que queden brillantes y melosos.",
+                    "Toque final: Servir calientes y colocar encima una rebanada de queso de mano o más queso rallado."
                 ]
             }
         ];
@@ -1561,6 +1613,9 @@
             } else if (especialidadActual.rendimiento.includes('porciones')) {
                 const match = especialidadActual.rendimiento.match(/(\d+)\s*porciones/);
                 unidadesLote = match ? parseInt(match[1]) : 1;
+            } else if (especialidadActual.rendimiento.includes('rollos')) {
+                const match = especialidadActual.rendimiento.match(/(\d+)\s*rollos/);
+                unidadesLote = match ? parseInt(match[1]) : 12;
             } else if (especialidadActual.rendimiento.includes('panes')) {
                 const match = especialidadActual.rendimiento.match(/(\d+)\s*panes/);
                 unidadesLote = match ? parseInt(match[1]) * 8 : 1;
